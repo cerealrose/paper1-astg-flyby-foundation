@@ -1,0 +1,64 @@
+{
+  "title": "Code and data for: Application of the ASTG-Model to Earth Flyby Encounters: Plausible Origins and Velocity Anomalies",
+  "upload_type": "software",
+  "version": "2.0",
+  "language": "eng",
+  "license": "MIT",
+  "description": "Data and code for the first paper of the series: the static terms of the ASTG and the nutation bound, the energy exchanged with the Earth's rotation, the twelve documented Earth flybys, the phenomenological law dV_p/V_p = (L/p_s) dcos(delta) with L = 17.3 +- 2.6 m and its intrinsic scatter, the null encounters, the selection mixtures and the model comparison of Table 9, and the power law of Eq. (17). Code under the MIT licence; data files and figures under CC BY 4.0 (see LICENSE). Preprint: https://doi.org/10.5281/zenodo.24694754",
+  "creators": [
+    {
+      "name": "Nesvinga, Praise",
+      "affiliation": "National University of Science and Technology, Bulawayo, Zimbabwe",
+      "orcid": "0009-0003-3518-8963"
+    },
+    {
+      "name": "Jones, Brian",
+      "affiliation": "National University of Science and Technology, Bulawayo, Zimbabwe"
+    },
+    {
+      "name": "Nyambuya, Golden Gadzirayi",
+      "affiliation": "National University of Science and Technology, Bulawayo, Zimbabwe"
+    }
+  ],
+  "keywords": [
+    "flyby anomaly",
+    "Azimuthally Symmetric Theory of Gravitation",
+    "Earth gravity assist",
+    "Anderson relation",
+    "Jacobi integral",
+    "selection mixture",
+    "maximum likelihood"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24694754",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24695225",
+      "relation": "isReferencedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24695460",
+      "relation": "isReferencedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/cerealrose/paper2-astg-flyby-anomalies",
+      "relation": "isRelatedTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/cerealrose/paper3-astg-flyby-prediction",
+      "relation": "isRelatedTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-"""Figures 1 and 2 of the paper, written to ../figures/fig1.png and ../figures/fig2_horizons.png.
-Figure 1: diagnostics of the global fit (regression through the origin, predicted against observed,
-standardised residuals, leave-one-out refits).  Figure 2: deviation of the seven null encounters from the
-ASTG law and from the Anderson relation."""
+"""Figures 1 and 2 of the paper, written to ../figures/fig1.png and ../figures/fig2_nulls.png.
+Figure 1: diagnostics of the global fit, expressed through lambda1 = L c0^2 / GM (regression through the origin,
+predicted against observed, standardised residuals, leave-one-out refits).  Figure 2: (a) deviation of the seven null
+encounters from the law and the Anderson relation at the common intrinsic scatter, against the ratio of the
+measurement error to the prediction; (b) membership probabilities under the selection mixtures of Table 9."""
 import os
 import numpy as np
 import matplotlib
@@ -9,7 +10,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FixedFormatter
 import astg
+import likelihood as lk
 from null_encounters import table8
+from models import mixtures
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, 'figures')
 plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['DejaVu Sans'], 'font.size': 11,
@@ -57,23 +60,36 @@ def figure1(fl):
 
 
 def figure2(fl):
-    rows, lam, se = table8(fl)
-    names = [r['spacecraft'] for r in rows]
-    za = [r['z_astg'] for r in rows]; zA = [r['z_anderson'] for r in rows]
-    fig, a = plt.subplots(figsize=(3679 / 400, 2000 / 400), dpi=400)
-    yv = np.arange(len(names))[::-1]
-    a.plot(zA, yv + 0.15, 'o', mfc='white', mec='0.3', label='Anderson relation, Eq. (1)')
-    a.plot(za, yv - 0.15, 'o', color=BLUE, label='ASTG law, Eq. (12)')
-    a.axvline(3, color='0.5', ls='--', lw=0.9)
-    a.set_xscale('log'); a.set_xlim(0.4, 100); a.set_yticks(yv); a.set_yticklabels(names)
-    a.set_xlabel('deviation from observation (combined standard deviations)')
-    a.xaxis.set_major_locator(FixedLocator([0.5, 1, 2, 3, 5, 10, 20, 50, 100])); a.xaxis.set_major_formatter(FixedFormatter(['0.5', '1', '2', '3', '5', '10', '20', '50', '100']))
-    a.legend(frameon=False, loc='upper right', fontsize=9)
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig2_horizons.png'), dpi=400); plt.close(fig)
+    """(a) Deviation of the null encounters at the common scatter against sigma / prediction, with the curves for a
+    null of any size and the ceiling of the law; (b) membership probabilities under the two selection mixtures."""
+    t = table8(fl); f, u = t['f'], t['u']
+    mx = mixtures(lk.Record(fl))
+    fig, ax = plt.subplots(1, 2, figsize=(3840 / 400, 1720 / 400), dpi=400)
+    a = ax[0]
+    r = np.logspace(-3.3, 1.2, 400)
+    a.plot(r, 1 / np.sqrt(r**2 + f**2 + u**2), color=BLUE, lw=1.4, label='law, any null')
+    a.plot(r, 1 / np.sqrt(r**2 + f**2), color='0.4', ls='--', lw=1.2, label='Anderson, any null')
+    a.axhline(1 / np.sqrt(f**2 + u**2), color=BLUE, ls=':', lw=0.8)
+    for row in t['rows']:
+        a.plot(row['ratio_and'], abs(row['and_f']), 'o', mfc='white', mec='0.3', ms=6.5, zorder=3)
+        a.plot(row['ratio'], abs(row['law_f']), 'o', color=BLUE, ms=6.5, zorder=4)
+        a.annotate(row['spacecraft'], (row['ratio'], abs(row['law_f'])), xytext=(6, -14), textcoords='offset points', fontsize=8, color=BLUE)
+    a.set_xscale('log'); a.set_xlim(6e-4, 15); a.set_ylim(0, 2.0)
+    a.set_xlabel('measurement error / prediction'); a.set_ylabel(f'|deviation| at f = {f:.2f} (standard deviations)')
+    a.set_title('(a) The ceiling on a null', fontsize=11); a.legend(frameon=False, loc='lower left', fontsize=9)
+    a = ax[1]
+    names = lk.RECORD; y = np.arange(len(names))[::-1]
+    a.barh(y + 0.17, [mx['law']['membership'][k] for k in names], height=0.34, color=BLUE, label='law')
+    a.barh(y - 0.17, [mx['anderson']['membership'][k] for k in names], height=0.34, color='0.78', edgecolor='0.3', label='Anderson relation')
+    a.axhline(y[len(astg.ANOMALOUS) - 1] - 0.5, color='0.6', ls=':', lw=0.8)
+    a.set_yticks(y); a.set_yticklabels(names, fontsize=10); a.tick_params(axis='y', length=0); a.set_xlim(0, 1)
+    a.set_xlabel('probability that the encounter shows the relation'); a.set_title('(b) Selection mixture', fontsize=11)
+    a.legend(frameon=False, loc='lower right', fontsize=9)
+    fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig2_nulls.png'), dpi=400); plt.close(fig)
 
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     fl = astg.load_flybys()
     figure1(fl); figure2(fl)
-    print('wrote', os.path.normpath(os.path.join(OUT, 'fig1.png')), 'and fig2_horizons.png')
+    print('wrote', os.path.normpath(os.path.join(OUT, 'fig1.png')), 'and fig2_nulls.png')
