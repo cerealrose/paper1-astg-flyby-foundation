@@ -8,6 +8,8 @@ P. A. Nesvinga<sup>1,2</sup>, B. C. Jones<sup>3</sup> and G. G. Nyambuya<sup>1,2
 
 Data and code for the first paper of the series. Preprint: [doi:10.5281/zenodo.24694754](https://doi.org/10.5281/zenodo.24694754)
 (Zenodo, 30 November 2026), to be submitted to *Advances in Space Research*.
+Code archived with the release [`v2.0`](https://github.com/cerealrose/paper1-astg-flyby-foundation/releases/tag/v2.0) (commit `25d8019`):
+[doi:10.5281/zenodo.24698495](https://doi.org/10.5281/zenodo.24698495) (Zenodo, 30 November 2026).
 
 The paper shows that the leading static term of the Azimuthally Symmetric Theory of Gravitation (ASTG) is a
 displacement of the centre of attraction, which VLBI nutation data limit to |λ<sub>1</sub>| ≲ 8 × 10<sup>−3</sup>, and
@@ -92,10 +94,10 @@ constant κ<sub>A</sub> = 2ω<sub>⊕</sub>R<sub>⊕</sub>/c<sub>0</sub> = 3.099
 
 ## Companion papers
 
-| Paper | Preprint | Repository |
-|---|---|---|
-| A Drag Model for the Low-Perigee Galileo II Encounter and the Manoeuvre-Affected and Null Earth Gravity Assists | [10.5281/zenodo.24695225](https://doi.org/10.5281/zenodo.24695225) | [paper2-astg-flyby-anomalies](https://github.com/cerealrose/paper2-astg-flyby-anomalies) |
-| Application of the ASTG-Model to Earth Flyby Encounters: On a Pre-Flyby Predictive Test of the ASTG | [10.5281/zenodo.24695460](https://doi.org/10.5281/zenodo.24695460) | [paper3-astg-flyby-prediction](https://github.com/cerealrose/paper3-astg-flyby-prediction) |
+| Paper | Preprint | Code | Repository |
+|---|---|---|---|
+| A Drag Model for the Low-Perigee Galileo II Encounter and the Manoeuvre-Affected and Null Earth Gravity Assists | [10.5281/zenodo.24695225](https://doi.org/10.5281/zenodo.24695225) | [10.5281/zenodo.24698542](https://doi.org/10.5281/zenodo.24698542) | [paper2-astg-flyby-anomalies](https://github.com/cerealrose/paper2-astg-flyby-anomalies) |
+| Application of the ASTG-Model to Earth Flyby Encounters: On a Pre-Flyby Predictive Test of the ASTG | [10.5281/zenodo.24695460](https://doi.org/10.5281/zenodo.24695460) | [10.5281/zenodo.24698003](https://doi.org/10.5281/zenodo.24698003) | [paper3-astg-flyby-prediction](https://github.com/cerealrose/paper3-astg-flyby-prediction) |
 
 The three repositories share `data/earth_flybys.csv`, `scripts/astg.py` and `scripts/likelihood.py`.
 
